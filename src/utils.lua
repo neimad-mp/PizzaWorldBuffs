@@ -176,6 +176,12 @@ function PWB.utils.getChannelId(channelName)
   end
 end
 
+function PWB.utils.isPwbChannel(channelName)
+  if type(channelName) ~= 'string' then return false end
+  if type(PWB.channelName) ~= 'string' then return false end
+  return string.lower(channelName) == string.lower(PWB.channelName)
+end
+
 function PWB.utils.getCurrentMapZoneName()
   local cid = GetCurrentMapContinent()
   local mid = GetCurrentMapZone()

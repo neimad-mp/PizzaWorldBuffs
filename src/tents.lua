@@ -211,7 +211,7 @@ frame:SetScript('OnEvent', function()
         _, channelName = GetChannelName(source)
       end
 
-      if string.lower(channelName) == string.lower(PWB.channelName) then
+      if PWB.utils.isPwbChannel(channelName) then
         local _, _, addonName, remoteVersion, encodedTents = string.find(arg1, '(.*)%:(.*)%:(.*)')
         if addonName == PWB.abbrevTents then
           PWB.tents.decodeAndSaveAll(encodedTents)

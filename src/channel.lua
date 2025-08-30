@@ -15,7 +15,7 @@ PWB.channelJoinDelay:SetScript('OnHide', function ()
   local channels = { GetChannelList() }
 
   for _, channel in next, channels do
-    if string.lower(channel) == string.lower(PWB.channelName) then
+    if PWB.utils.isPwbChannel(channel) then
       isInChannel = true
       break
     end
